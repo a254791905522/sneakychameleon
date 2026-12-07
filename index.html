@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sneaky Chameleon — Hide in plain sight. Escape.</title>
+    <meta name="description" content="Sneaky Chameleon is a free jungle stealth game. Blend in, slip past guards and robots, reflect lasers, and escape the floating islands before time runs out.">
+    <style>
+        :root {
+            --ink: #f4f7ea;
+            --mist: #c9d5be;
+            --dim: #8ea18a;
+            --canopy: #07140e;
+            --panel: rgba(14, 36, 24, 0.78);
+            --panel-solid: #10261a;
+            --line: rgba(198, 242, 92, 0.16);
+            --lime: #c6f25c;
+            --lime-2: #8ed63a;
+            --amber: #f2c14e;
+            --laser: #7ee0ff;
+            --bark: #1a120c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next", "Gill Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: var(--canopy);
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+
+        .jungle {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background:
+                radial-gradient(900px 520px at 0% -10%, rgba(142, 214, 58, 0.22), transparent 58%),
+                radial-gradient(680px 420px at 100% 8%, rgba(126, 224, 255, 0.1), transparent 52%),
+                radial-gradient(800px 480px at 70% 110%, rgba(242, 193, 78, 0.08), transparent 50%),
+                linear-gradient(165deg, #0e2418 0%, #07140e 42%, #0a1811 100%);
+        }
+
+        .jungle::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.45;
+            background-image:
+                linear-gradient(118deg, transparent 0 46%, rgba(198, 242, 92, 0.04) 46% 47%, transparent 47% 100%),
+                linear-gradient(64deg, transparent 0 62%, rgba(126, 224, 255, 0.035) 62% 63.2%, transparent 63.2% 100%);
+            background-size: 280px 280px, 340px 340px;
+        }
+
+        a { color: var(--lime); }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(7, 20, 14, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            font-size: 1.02rem;
+        }
+
+        .brand svg { width: 38px; height: 38px; display: block; flex: none; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.94rem;
+            font-weight: 650;
+        }
+
+        .nav-links a { color: var(--mist); text-decoration: none; }
+        .nav-links a:hover { color: var(--ink); }
+
+        .nav-cta, .store {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--lime);
+            color: #12210c !important;
+            text-decoration: none;
+            border-radius: 999px;
+            font-weight: 750;
+        }
+
+        .nav-cta { padding: 8px 14px; }
+        .store { padding: 14px 20px; box-shadow: 0 10px 28px rgba(198, 242, 92, 0.18); }
+        .nav-cta:hover, .store:hover { background: #d8ff7a; }
+
+        main { max-width: 1120px; margin: 0 auto; padding: 18px 22px 72px; }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 36px;
+            align-items: center;
+            padding: 28px 0 8px;
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--lime);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .kicker i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--lime);
+            display: inline-block;
+            box-shadow: 0 0 0 5px rgba(198, 242, 92, 0.15);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+            line-height: 0.96;
+            letter-spacing: -0.045em;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .lede {
+            font-size: 1.12rem;
+            color: var(--mist);
+            max-width: 38rem;
+            margin-bottom: 22px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .ghost {
+            color: var(--mist);
+            font-weight: 700;
+            text-decoration: none;
+            padding: 14px 8px;
+        }
+
+        .ghost:hover { color: var(--ink); }
+
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .pill {
+            border: 1px solid var(--line);
+            background: rgba(16, 38, 26, 0.65);
+            color: var(--mist);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 0.78rem;
+            font-weight: 750;
+            letter-spacing: 0.02em;
+        }
+
+        .scene {
+            background:
+                linear-gradient(180deg, rgba(126, 224, 255, 0.08), transparent 32%),
+                linear-gradient(180deg, #143524 0%, #0c2418 55%, #08160f 100%);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 16px 16px 14px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scene-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+
+        .scene-top strong { letter-spacing: -0.03em; }
+        .scene-top span { color: var(--amber); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+
+        .scene svg { width: 100%; height: auto; display: block; }
+
+        .scene p {
+            color: var(--dim);
+            font-size: 0.82rem;
+            margin-top: 8px;
+        }
+
+        section { margin-top: 58px; }
+
+        .section-head { max-width: 40rem; margin-bottom: 18px; }
+
+        h2 {
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+            margin-bottom: 8px;
+        }
+
+        .section-head p { color: var(--mist); }
+
+        .moves {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+        }
+
+        .move {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 18px 16px 16px;
+            grid-column: span 2;
+        }
+
+        .move:nth-child(4),
+        .move:nth-child(5) { grid-column: span 3; }
+
+        .move em {
+            display: block;
+            font-style: normal;
+            color: var(--lime);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .move h3 {
+            font-size: 1.15rem;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+        }
+
+        .move p { color: var(--mist); font-size: 0.95rem; }
+
+        .path {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .step {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 20px 18px 18px;
+            position: relative;
+        }
+
+        .step b {
+            display: block;
+            color: var(--amber);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            margin-bottom: 8px;
+        }
+
+        .step h3 { letter-spacing: -0.03em; margin-bottom: 8px; font-size: 1.08rem; }
+        .step p { color: var(--mist); font-size: 0.95rem; }
+
+        .quiet {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        .quiet-lead, .quiet-grid article {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+        }
+
+        .quiet-lead {
+            padding: 26px 22px;
+            background:
+                radial-gradient(400px 180px at 0% 0%, rgba(198, 242, 92, 0.16), transparent 60%),
+                var(--panel-solid);
+        }
+
+        .quiet-lead h2 { font-size: 1.8rem; }
+        .quiet-lead p { color: var(--mist); }
+
+        .quiet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .quiet-grid article { padding: 16px 16px 14px; }
+        .quiet-grid strong { display: block; letter-spacing: -0.03em; margin-bottom: 4px; }
+        .quiet-grid p { color: var(--mist); font-size: 0.9rem; }
+
+        .close {
+            margin-top: 56px;
+            border-radius: 28px;
+            padding: 28px 26px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            border: 1px solid var(--line);
+            background:
+                linear-gradient(110deg, rgba(198, 242, 92, 0.16), transparent 42%),
+                #10261a;
+        }
+
+        .close h2 { margin: 0 0 6px; font-size: 1.85rem; }
+        .close p { color: var(--mist); }
+
+        footer {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 4px 22px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 14px 22px;
+            flex-wrap: wrap;
+            color: var(--dim);
+            font-size: 0.84rem;
+        }
+
+        footer a { color: var(--mist); text-decoration: none; font-weight: 750; }
+        footer a:hover { color: var(--lime); }
+        footer .credit { flex-basis: 100%; }
+
+        @media (max-width: 900px) {
+            .hero, .path, .quiet { grid-template-columns: 1fr; }
+            .moves { grid-template-columns: 1fr; }
+            .move, .move:nth-child(4), .move:nth-child(5) { grid-column: auto; }
+            .quiet-grid { grid-template-columns: 1fr 1fr; }
+            .close { flex-direction: column; align-items: flex-start; }
+            .nav-links .hide-sm { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 2.45rem; }
+            .nav, main, footer { padding-inline: 16px; }
+            .nav { flex-wrap: wrap; row-gap: 10px; }
+            .nav-links { margin-left: auto; }
+            .nav-cta { display: none; }
+            .scene-top span { letter-spacing: 0.04em; font-size: 0.68rem; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .store { justify-content: center; }
+            .ghost { padding: 4px 2px; }
+            .scene-top { flex-wrap: wrap; }
+            .quiet-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="jungle" aria-hidden="true"></div>
+    <div class="nav-bar">
+        <nav class="nav">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#143524"/>
+                    <path d="M10 38c2-12 10-18 20-16 3 .4 5 2 7 4 2-7 9-11 16-8-3 5-2 9 1 13 5 1 8 5 8 10 0 7-7 12-16 10-3 5-10 8-16 5-9 0-20-6-20-18z" fill="#c6f25c"/>
+                    <circle cx="42" cy="30" r="5.2" fill="#102016"/>
+                    <circle cx="43.6" cy="28.6" r="1.7" fill="#f4f7ea"/>
+                    <path d="M16 46c-6 5-4 12 3 13" fill="none" stroke="#8ed63a" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M22 34c4 1 6 4 5 7" fill="none" stroke="#1a3a22" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                Sneaky Chameleon
+            </a>
+            <div class="nav-links">
+                <a class="hide-sm" href="#moves">Moves</a>
+                <a class="hide-sm" href="#crossing">Crossing</a>
+                <a href="privacy.html">Privacy</a>
+                <a class="nav-cta" href="https://apps.apple.com/us/app/sneaky-chameleon/id6842100055?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div>
+                <p class="kicker"><i></i> Jungle stealth</p>
+                <h1>Hide in plain sight. Escape.</h1>
+                <p class="lede">A secret security company has pushed into the jungle to catch the Ultra Chameleon, the one who can disappear into any backdrop. Sneak across floating islands, blend into the leaves, and reach the far side before the clock runs out.</p>
+                <div class="hero-actions">
+                    <a class="store" href="https://apps.apple.com/us/app/sneaky-chameleon/id6842100055?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                    <a class="ghost" href="privacy.html">Privacy notes</a>
+                </div>
+                <div class="pills">
+                    <span class="pill">Free</span>
+                    <span class="pill">Action</span>
+                    <span class="pill">No ads</span>
+                    <span class="pill">No in-app purchases</span>
+                    <span class="pill">iPhone &amp; iPad</span>
+                    <span class="pill">9+</span>
+                </div>
+            </div>
+            <div class="scene" aria-label="Illustration of a jungle island crossing">
+                <div class="scene-top">
+                    <strong>Island crossing</strong>
+                    <span>Time is short</span>
+                </div>
+                <svg viewBox="0 0 520 340" role="img">
+                    <title>Low-poly jungle islands with a chameleon, shade tree, fly, and patrol bot</title>
+                    <rect width="520" height="340" fill="#0c2418"/>
+                    <polygon points="0,250 80,210 150,248 40,290" fill="#1d4a30"/>
+                    <polygon points="80,210 170,168 230,214 150,248" fill="#2f6a40"/>
+                    <polygon points="170,168 250,150 300,196 230,214" fill="#3e8a4c"/>
+                    <polygon points="250,150 360,128 410,190 300,196" fill="#2a623c"/>
+                    <polygon points="360,128 470,150 500,220 410,190" fill="#1a4630"/>
+                    <polygon points="40,290 150,248 210,310 70,330" fill="#143524"/>
+                    <polygon points="210,310 300,196 390,250 280,330" fill="#12301f"/>
+                    <polygon points="390,250 500,220 520,300 430,330" fill="#0e2818"/>
+                    <polygon points="300,120 318,70 336,120" fill="#163828"/>
+                    <polygon points="308,118 328,48 348,118" fill="#1f4a32"/>
+                    <ellipse cx="328" cy="128" rx="46" ry="14" fill="rgba(7,20,14,0.45)"/>
+                    <circle cx="118" cy="86" r="5" fill="#f2c14e"/>
+                    <circle cx="206" cy="64" r="4" fill="#f2c14e"/>
+                    <circle cx="430" cy="78" r="4.5" fill="#f2c14e"/>
+                    <path d="M250 176c8-18 28-24 40-16 4 2 6 6 6 10-8 2-16 8-18 16-10-2-22-4-28-10z" fill="#c6f25c"/>
+                    <circle cx="286" cy="164" r="3.2" fill="#102016"/>
+                    <circle cx="287" cy="163" r="1" fill="#f4f7ea"/>
+                    <rect x="392" y="150" width="28" height="22" rx="4" fill="#d7e2ea"/>
+                    <circle cx="406" cy="160" r="5" fill="#7ee0ff"/>
+                    <path d="M406 160 L300 188" stroke="#7ee0ff" stroke-width="2" stroke-dasharray="4 4" opacity="0.8"/>
+                </svg>
+                <p>Shade recharges camouflage. Flies raise the score. Lasers belong to the bots — until a shield sends them back.</p>
+            </div>
+        </section>
+
+        <section id="moves">
+            <div class="section-head">
+                <h2>Five ways through the canopy.</h2>
+                <p>The Ultra Chameleon is not a fighter first. The crossing is a mix of vanishing, timing, and a shield that only works when a beam is already coming at you.</p>
+            </div>
+            <div class="moves">
+                <article class="move">
+                    <em>Hide</em>
+                    <h3>Turn invisible</h3>
+                    <p>Slip past janitor guards and patrolling robots by disappearing into the scenery. Camouflage is the main way across a watched island.</p>
+                </article>
+                <article class="move">
+                    <em>Shield</em>
+                    <h3>Send the beam back</h3>
+                    <p>Reflect laser beams and destroy the enemy bots that fired them. The shield is a reply, not a free pass through every gap.</p>
+                </article>
+                <article class="move">
+                    <em>Run and jump</em>
+                    <h3>Mind the gaps</h3>
+                    <p>Bridges, moving platforms, and tricky gaps break the route into short leaps. A clean line matters as much as staying unseen.</p>
+                </article>
+                <article class="move">
+                    <em>Shade</em>
+                    <h3>Rest under the trees</h3>
+                    <p>Big shaded trees recharge camouflage. Stopping in the open wastes the trick that gets you past the next patrol.</p>
+                </article>
+                <article class="move">
+                    <em>Flies</em>
+                    <h3>Chase the best score</h3>
+                    <p>Delicious flies are scattered across the jungle. Catching them is how a quiet escape becomes a high score.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="crossing">
+            <div class="section-head">
+                <h2>How a crossing goes.</h2>
+                <p>Simple touch controls on iPhone and iPad. The jungle sets the pace; the clock decides whether the far bank still counts.</p>
+            </div>
+            <div class="path">
+                <article class="step">
+                    <b>01</b>
+                    <h3>Read the island</h3>
+                    <p>Guards, robots, lasers, and gaps share the same stretch of green. Pick a line that uses cover before it uses speed.</p>
+                </article>
+                <article class="step">
+                    <b>02</b>
+                    <h3>Spend camouflage</h3>
+                    <p>Go unseen through the patrol, then recover under a shaded tree. A shield is there when a beam has to be answered.</p>
+                </article>
+                <article class="step">
+                    <b>03</b>
+                    <h3>Leave before time does</h3>
+                    <p>Reach the other end of the jungle while the timer still has room. Flies along the way are the difference in the score.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <div class="quiet">
+                <div class="quiet-lead">
+                    <h2>A quiet game, on purpose.</h2>
+                    <p>Sneaky Chameleon is free to download. The App Store listing states there are no ads, no in-app purchases, and no data collection. The play session is the product.</p>
+                </div>
+                <div class="quiet-grid">
+                    <article>
+                        <strong>English</strong>
+                        <p>The game’s language is English, for iPhone and iPad.</p>
+                    </article>
+                    <article>
+                        <strong>iOS 15 or later</strong>
+                        <p>iPhone needs iOS 15.0 or later. iPad needs iPadOS 15.0 or later.</p>
+                    </article>
+                    <article>
+                        <strong>Ages 9+</strong>
+                        <p>Infrequent cartoon or fantasy violence. Lasers and bots, not a realistic fight.</p>
+                    </article>
+                    <article>
+                        <strong>About 131 MB</strong>
+                        <p>A self-contained action game. No store account inside the jungle.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="close">
+            <div>
+                <h2>The rarest one is still loose.</h2>
+                <p>Blend in. Pass the guards. Clear the islands before the security team runs out your time.</p>
+            </div>
+            <a class="store" href="https://apps.apple.com/us/app/sneaky-chameleon/id6842100055?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </section>
+    </main>
+
+    <footer>
+        <span>Sneaky Chameleon · Fish Deep</span>
+        <a href="privacy.html">Privacy Policy</a>
+        <p class="credit">Grass scenery in the game is based on “Low Poly Grass Scene” by PolyDavid, used under CC BY 4.0.</p>
+    </footer>
+</body>
+</html>

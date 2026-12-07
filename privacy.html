@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy — Sneaky Chameleon</title>
+    <meta name="description" content="Sneaky Chameleon does not collect player data. This notice explains the free jungle stealth game’s no-ads, no-purchase, on-device play.">
+    <style>
+        :root {
+            --ink: #f4f7ea;
+            --mist: #c9d5be;
+            --dim: #8ea18a;
+            --canopy: #07140e;
+            --panel: rgba(14, 36, 24, 0.78);
+            --panel-solid: #10261a;
+            --line: rgba(198, 242, 92, 0.16);
+            --lime: #c6f25c;
+            --lime-2: #8ed63a;
+            --amber: #f2c14e;
+            --laser: #7ee0ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Avenir Next", "Gill Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: var(--canopy);
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+
+        .jungle {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background:
+                radial-gradient(820px 460px at 100% -8%, rgba(142, 214, 58, 0.16), transparent 55%),
+                radial-gradient(640px 380px at 0% 20%, rgba(126, 224, 255, 0.07), transparent 50%),
+                linear-gradient(180deg, #0e2418 0%, #07140e 48%, #091610 100%);
+        }
+
+        a { color: var(--lime); }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(7, 20, 14, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+        }
+
+        .brand svg { width: 38px; height: 38px; display: block; }
+
+        .nav a.back {
+            color: var(--lime);
+            text-decoration: none;
+            font-weight: 750;
+            font-size: 0.94rem;
+        }
+
+        main {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 32px 22px 72px;
+        }
+
+        .mast {
+            margin-bottom: 22px;
+        }
+
+        .kicker {
+            color: var(--lime);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+            letter-spacing: -0.045em;
+            line-height: 1.02;
+            margin: 10px 0 14px;
+        }
+
+        .mast p { color: var(--mist); font-size: 1.06rem; max-width: 40rem; }
+
+        .stamp {
+            margin-top: 14px;
+            color: var(--dim);
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 26px 0 28px;
+        }
+
+        .split article {
+            border-radius: 22px;
+            padding: 18px 18px 16px;
+            border: 1px solid var(--line);
+        }
+
+        .seen {
+            background: rgba(198, 242, 92, 0.08);
+        }
+
+        .unseen {
+            background: rgba(8, 16, 12, 0.55);
+        }
+
+        .split h2 {
+            font-size: 0.76rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .seen h2 { color: var(--lime); }
+        .unseen h2 { color: var(--laser); }
+
+        .split li {
+            margin: 0 0 8px 16px;
+            color: var(--mist);
+        }
+
+        .leaf {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 8px 8px;
+        }
+
+        .leaf section {
+            padding: 22px 22px 20px;
+            border-bottom: 1px solid rgba(198, 242, 92, 0.1);
+        }
+
+        .leaf section:last-child { border-bottom: 0; }
+
+        .leaf h2 {
+            font-size: 1.28rem;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .leaf p { color: #d5e0cc; margin-bottom: 10px; }
+        .leaf p:last-child { margin-bottom: 0; }
+
+        .leaf ul { margin: 8px 0 12px 18px; color: #d5e0cc; }
+        .leaf li { margin: 5px 0; }
+
+        .band {
+            margin-top: 18px;
+            border-left: 3px solid var(--amber);
+            padding: 4px 0 4px 14px;
+            color: var(--mist);
+        }
+
+        .band strong { color: var(--ink); }
+
+        .end {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .end a {
+            text-decoration: none;
+            font-weight: 750;
+            border-radius: 999px;
+            padding: 12px 16px;
+        }
+
+        .end .home {
+            color: var(--ink);
+            border: 1px solid var(--line);
+            background: rgba(16, 38, 26, 0.8);
+        }
+
+        .end .store {
+            background: var(--lime);
+            color: #12210c;
+        }
+
+        footer {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 22px 32px;
+            color: var(--dim);
+            font-size: 0.84rem;
+        }
+
+        @media (max-width: 700px) {
+            .split { grid-template-columns: 1fr; }
+            main, .nav, footer { padding-inline: 16px; }
+            .nav { flex-wrap: wrap; row-gap: 8px; }
+            .leaf section { padding-inline: 16px; }
+            .stamp { overflow-wrap: anywhere; }
+        }
+    </style>
+</head>
+<body>
+    <div class="jungle" aria-hidden="true"></div>
+    <div class="nav-bar">
+        <nav class="nav">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#143524"/>
+                    <path d="M10 38c2-12 10-18 20-16 3 .4 5 2 7 4 2-7 9-11 16-8-3 5-2 9 1 13 5 1 8 5 8 10 0 7-7 12-16 10-3 5-10 8-16 5-9 0-20-6-20-18z" fill="#c6f25c"/>
+                    <circle cx="42" cy="30" r="5.2" fill="#102016"/>
+                    <circle cx="43.6" cy="28.6" r="1.7" fill="#f4f7ea"/>
+                    <path d="M16 46c-6 5-4 12 3 13" fill="none" stroke="#8ed63a" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M22 34c4 1 6 4 5 7" fill="none" stroke="#1a3a22" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                Sneaky Chameleon
+            </a>
+            <a class="back" href="index.html">Overview</a>
+        </nav>
+    </div>
+
+    <main>
+        <header class="mast">
+            <p class="kicker">Field notice</p>
+            <h1>The crossing does not report you.</h1>
+            <p>Sneaky Chameleon is a free stealth game about slipping an Ultra Chameleon across floating jungle islands. This notice is for that game and for these pages. It is not a rewrite of another product’s policy, and it matches a version that does not collect player data.</p>
+            <p class="stamp">Effective 7 December 2026 · Version 1.0.0 · Publisher: Fish Deep</p>
+        </header>
+
+        <div class="split">
+            <article class="seen">
+                <h2>On the device</h2>
+                <ul>
+                    <li>The run you play: hiding, jumping, shields, flies, and the timer.</li>
+                    <li>Whatever the install keeps locally so a session can continue.</li>
+                    <li>Ordinary iOS handling of the app’s own storage.</li>
+                </ul>
+            </article>
+            <article class="unseen">
+                <h2>Not gathered by us</h2>
+                <ul>
+                    <li>No Sneaky Chameleon account, profile, or Game Center tie-in.</li>
+                    <li>No ads, no in-app purchases, no sold gameplay.</li>
+                    <li>No publisher collection of data from the app.</li>
+                </ul>
+            </article>
+        </div>
+
+        <div class="leaf">
+            <section>
+                <h2>Which product is this about?</h2>
+                <p>Fish Deep publishes Sneaky Chameleon, an English action game for iPhone and iPad. You guide the Ultra Chameleon past janitor guards and patrol robots, reflect lasers, recharge camouflage under shaded trees, and collect flies on the way to the far side of the jungle.</p>
+                <p>This notice covers that app and the two public pages that introduce it. It does not cover Apple’s App Store, an Apple ID, a device backup, or Screen Time. Those stay with Apple.</p>
+            </section>
+
+            <section>
+                <h2>Does a finished island get uploaded?</h2>
+                <p>No. The App Store privacy label for Sneaky Chameleon states that the developer does not collect data from this app. The store description says the same thing in plainer words: no data collection.</p>
+                <p>Play stays with the copy installed on the phone or tablet. Fish Deep does not run a player server for this version, does not ask you to sign in, and does not attach the game to Game Center. There is no cloud dossier of your routes, scores, or camouflage timing for us to read.</p>
+                <p>If a later version starts sending play data anywhere, this page will be replaced before that version is described as still silent.</p>
+            </section>
+
+            <section>
+                <h2>What never appears in the jungle?</h2>
+                <p>This version is built without the usual extras that pull information out of a game:</p>
+                <ul>
+                    <li>No advertising, so there is no ad network measuring the session.</li>
+                    <li>No in-app purchases, so the game does not take a payment inside a level.</li>
+                    <li>No account form, friend list, chat, or photo upload.</li>
+                    <li>No request for contacts, camera, microphone, or precise location in order to hide, jump, or catch flies.</li>
+                </ul>
+                <p>Touch controls are enough. The game does not need a name to know that a chameleon is standing under a tree.</p>
+            </section>
+
+            <section>
+                <h2>Where does Apple still sit on the path?</h2>
+                <p>Downloading, updating, or deleting Sneaky Chameleon happens through Apple. Apple processes the Apple ID, device, and store activity involved in that under Apple’s own terms and privacy policy. Fish Deep does not receive your App Store payment details. Because this version has no in-app purchases, the game itself has no checkout.</p>
+                <p>The public privacy label can change when a new build behaves differently. If the label and this notice ever diverge, treat the label as what Apple is showing for the build you can install, and expect this page to be updated to the new build.</p>
+            </section>
+
+            <section>
+                <h2>Younger players and the 9+ rating</h2>
+                <p>The age rating is 9+, with infrequent cartoon or fantasy violence. That rating describes lasers, bots, and a cartoon escape. It is not a social product aimed at children, and it does not open a child profile or ask for a school, birthday, or a parent’s contact details.</p>
+                <p>A parent or guardian can remove the app and can manage installation with Apple’s Screen Time and Family Sharing. Because Fish Deep does not hold an account, there is no separate child record on our side to close.</p>
+            </section>
+
+            <section>
+                <h2>Do these pages watch the reader?</h2>
+                <p>The overview and this notice are static files. They do not include a form, a comment box, a Sneaky Chameleon cookie, or an analytics script. Nothing you do in the game is typed into this site, because the game never sends that text here.</p>
+                <p>The host that delivers the files may still keep ordinary connection logs. Those logs are not a game profile, and this notice does not use them to recognize a player between visits.</p>
+            </section>
+
+            <section>
+                <h2>How long does anything last?</h2>
+                <p>Fish Deep has no server copy of a run to retain, export, or correct. Local app storage remains until you remove the app, or until iOS clears that app’s data. Deleting the app removes its container in the usual way.</p>
+                <p>There is also nothing for us to transfer across countries, and nothing for us to sell. A request about an Apple ID, a store download, or a device backup belongs with Apple.</p>
+            </section>
+
+            <section>
+                <h2>If the canopy changes</h2>
+                <p>This notice will be replaced, and the date at the top moved, if the game starts collecting data, adds an account, adds ads, or adds purchases. Until that happens, the practice above is the whole practice: a free stealth game that does not collect data.</p>
+                <p class="band">Questions about this notice go through the product page on the App Store, not through a personal address: <a href="https://apps.apple.com/us/app/sneaky-chameleon/id6842100055?uo=4" target="_blank" rel="noopener noreferrer"><strong>Sneaky Chameleon on the App Store</strong></a>.</p>
+            </section>
+        </div>
+
+        <div class="end">
+            <a class="home" href="index.html">Back to Sneaky Chameleon</a>
+            <a class="store" href="https://apps.apple.com/us/app/sneaky-chameleon/id6842100055?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sneaky Chameleon · Fish Deep. Grass scenery in the game is based on “Low Poly Grass Scene” by PolyDavid, used under CC BY 4.0.</p>
+    </footer>
+</body>
+</html>
